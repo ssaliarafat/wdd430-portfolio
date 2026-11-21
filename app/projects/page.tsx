@@ -7,6 +7,7 @@ import {
 import ProjectFetcher from "@/components/ProjectFetcher";
 import ProjectSearch from "@/components/ProjectSearch";
 import Pagination from "@/components/Pagination";
+import Link from "next/link";
 
 interface ProjectsPageProps {
   searchParams: Promise<{
@@ -41,6 +42,12 @@ export default async function ProjectsPage({
   return (
     <main>
       <h1 className="text-3xl font-bold mb-4">My Projects</h1>
+      <Link
+  href="/projects/new"
+  className="inline-block mb-6 bg-blue-600 text-white px-5 py-2 rounded"
+>
+  + Add Project
+</Link>
 
       <Suspense fallback={<p>Loading search...</p>}>
         <ProjectSearch />

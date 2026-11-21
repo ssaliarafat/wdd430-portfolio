@@ -1,28 +1,35 @@
-
-import { NextResponse } from 'next/server';
-import { getProjectById } from '@/lib/projects-db';
+import { NextResponse } from "next/server";
+import { getProjectById } from "@/lib/projects-db";
 
 export async function GET(
   _request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  const id = Number(params.id);
+  const { id: idParam } = await params;
+  const id = Number(idParam);
 
-  if (Number.isNaN(id)) {
+  if (!Number.isSafeInteger(id) || id <= 0) {
     return NextResponse.json(
-      { error: 'Invalid id' },
+      { error: "Invalid id" },
       { status: 400 }
     );
   }
 
-  const project = await getProjectById(id);
+  try {
+    const project = await getProjectById(id);
 
-  if (!project) {
+    if (!project) {
+      return NextResponse.json(
+        { error: "Not found" },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json(project);
+  } catch {
     return NextResponse.json(
-      { error: 'Not found' },
-      { status: 404 }
+      { error: "Failed to retrieve project" },
+      { status: 500 }
     );
   }
-
-  return NextResponse.json(project);
 }

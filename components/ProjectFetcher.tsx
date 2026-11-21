@@ -1,3 +1,5 @@
+import Link from "next/link";
+import DeleteProjectButton from "./DeleteProjectButton";
 
 interface Project {
   id: number;
@@ -12,9 +14,7 @@ interface ProjectFetcherProps {
   projects: Project[];
 }
 
-export default function ProjectFetcher({
-  projects,
-}: ProjectFetcherProps) {
+export default function ProjectFetcher({ projects }: ProjectFetcherProps) {
   if (projects.length === 0) {
     return <p>No projects found.</p>;
   }
@@ -31,15 +31,20 @@ export default function ProjectFetcher({
           </p>
 
           {project.link && (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
-            >
+            <a href={project.link} target="_blank" rel="noopener noreferrer" className="underline">
               View Project
             </a>
           )}
+
+          <div className="flex gap-4 mt-4">
+            <Link
+              href={`/projects/${project.id}/edit`}
+              className="text-blue-600 underline"
+            >
+              Edit
+            </Link>
+            <DeleteProjectButton id={project.id} />
+          </div>
         </article>
       ))}
     </div>
